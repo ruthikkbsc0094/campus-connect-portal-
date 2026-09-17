@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Experiment 4 - State Handling & Version Control</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body { background: #f0f4f8; display: flex; justify-content: center; padding: 40px 16px; }
+    .card { background: #fff; width: 100%; max-width: 480px; padding: 24px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    h2 { margin: 0 0 4px; color: #0A2240; }
+    .meta { font-size: 13px; color: #666; margin-bottom: 16px; }
+    .input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .btn-add { background: #0A2240; color: #fff; }
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; }
+    .btn-filter { background: #e2e8f0; color: #333; padding: 6px 12px; }
+    .btn-filter.active { background: #F2A900; color: #0A2240; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
+    li.done span { text-decoration: line-through; color: #888; }
+    .btn-del { background: transparent; color: #e11d48; font-size: 18px; }
+    .footer { margin-top: 16px; font-size: 13px; color: #555; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Campus Task Tracker</h2>
+    <div class="meta">Experiment 4: State Management & Version Control</div>
+
+    <!-- Input Form -->
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Enter new task..." />
+      <button class="btn-add" id="btnAdd">Add</button>
+    </div>
+
+    <!-- Filter State Tabs -->
+    <div class="filters">
+      <button class="btn-filter active" data-filter="all">All</button>
+      <button class="btn-filter" data-filter="pending">Pending</button>
+      <button class="btn-filter" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- State Driven List -->
+    <ul id="taskList"></ul>
+
+    <!-- State Summary -->
+    <div class="footer">
+      <span id="taskCount">0 tasks</span>
+      <span style="color: #0A2240; font-weight: bold;">UI Synced with State</span>
+    </div>
+  </div>
+
+  <script>
+    // 1. APPLICATION STATE (Single Source of Truth)
+    let state = {
+      tasks: [
+        { id: 1, text: "Complete Experiment 4 Record", done: false },
+        { id: 2, text: "Push Commits to GitHub", done: true }
+      ],
+      filter: "all"
+    };
+
+    // 2. STATE MUTATIONS (Actions)
+    function addTask(text) {
+      if (!text.trim()) return;
+      state.tasks.push({ id: Date.now(), text: text.trim(), done: false });
+      render();
+    }
+
+    function toggleTask(id) {
+      const item = state.tasks.find(t => t.id === id);
+      if (item) item.done = !item.done;
+      render();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      render();
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      render();
+    }
+
+    // 3. RENDER FUNCTION (Redraws interface from state)
+    function render() {
+      const list = document.getElementById("taskList");
+      list.innerHTML = "";
+
+      // Filter tasks according to state.filter
+      const visible = state.tasks.filter(t => {
+        if (state.filter === "pending") return !t.done;
+        if (state.filter === "completed") return t.done;
+        return true;
+      });
+
+      visible.forEach(t => {
+        const li = document.createElement("li");
+        li.className = t.done ? "done" : "";
+
+        li.innerHTML = `
+          <label style="cursor:pointer; display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})">
+            <span>${t.text}</span>
+          </label>
+          <button class="btn-del" onclick="deleteTask(${t.id})">&times;</button>
+        `;
+        list.appendChild(li);
+      });
+
+      // Update Filter buttons active class
+      document.querySelectorAll(".btn-filter").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      // Update live counter
+      const pending = state.tasks.filter(t => !t.done).length;
+      document.getElementById("taskCount").textContent = `${pending} pending / ${state.tasks.length} total`;
+    }
+
+    // 4. EVENT LISTENERS
+    document.getElementById("btnAdd").addEventListener("click", () => {
+      const input = document.getElementById("taskInput");
+      addTask(input.value);
+      input.value = "";
+    });
+
+    document.getElementById("taskInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("btnAdd").click();
+    });
+
+    document.querySelectorAll(".btn-filter").forEach(btn => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+    });
+
+    // Initial render call
+    render();
+  </script>
+</body>
+</html>

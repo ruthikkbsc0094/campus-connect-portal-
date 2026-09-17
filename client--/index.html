@@ -1,13 +1,458 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>clint--</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Connect Portal | Home</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+
+
+
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="logo-group">
+      <div class="brand-badge">RV</div>
+      <div>
+        <span class="university-name">RV UNIVERSITY<sup>®</sup></span>
+        <p class="sub-dept">School of Computer Science & Engineering</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="#login" class="btn-secondary">Student Login</a>
+      <a href="#register" class="btn-primary">Register Account</a>
+    </div>
+  </header>
+
+
+
+
+  <!-- Hero Banner with CTA -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <span class="module-tag">CS3301 - FULL STACK DEVELOPMENT</span>
+      <h1>CAMPUS CONNECT PORTAL</h1>
+      <p class="subtitle">Connecting Students, Faculty, and Administrators on a Single Digital Platform.</p>
+     
+      <div class="hero-cta-group">
+        <a href="#roles" class="btn-hero-primary">Explore User Portals ➔</a>
+        <a href="#register" class="btn-hero-secondary">Create Student Account ➔</a>
+      </div>
+    </div>
+  </section>
+   <section class="section-container">
+    <h2 class="section-title">Campus Life & Portal Highlights</h2>
+    <p class="section-subtitle">Experience academic management simplified through modern tech[cite: 1].</p>
+   
+    <div class="carousel-wrapper">
+      <button class="carousel-btn prev-btn" id="prevBtn">&#10094;</button>
+     
+      <div class="carousel-track-container">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slide 1: RV University Logo & Founding Creed (User Provided #1) -->
+          <div class="slide active-slide slide-logo">
+            <img src="./images/rvu-logo.png" 
+                 alt="RV University Logo - Go, change the world" 
+                 onerror="this.onerror=null;this.src='https://d2b6aloc836m7p.cloudfront.net/wp-content/uploads/2025/02/RVU-logo.svg';" />
+            <div class="slide-caption">
+              <span class="slide-tag">Official Emblem & Identity</span>
+              <div class="slide-title">RV University — "Go, Change the World"</div>
+              <div class="slide-thought">“Rooted in knowledge, rising in wisdom — the book, seed, tree, and rising sun symbolising enduring success.”</div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Modern Academic Quadrangle -->
+          <div class="slide">
+            <img src="./images/rvu-campus-quad.png" 
+                 alt="RV University Academic Quadrangle and Infrastructure" 
+                 onerror="this.onerror=null;this.src='https://assets.kollegeapply.com/images/1751569767383-1645783077phpaUxiE6.jpeg';" />
+            <div class="slide-caption">
+              <span class="slide-tag">Campus Architecture</span>
+              <div class="slide-title">Modern Academic Quadrangle & Department Wings</div>
+              <div class="slide-thought">“Where ambition meets visionary design — fostering interdisciplinary collaboration and leadership.”</div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Central Library by Brigade Foundation -->
+          <div class="slide">
+            <img src="./images/rvu-library.jpg" 
+                 alt="The Central Library by Brigade Foundation - RV University" 
+                 onerror="this.onerror=null;this.src='https://dfhe5ze0n4pxu.cloudfront.net/College/Background-Images/Background-Image-1753177534642.JPG';" />
+            <div class="slide-caption">
+              <span class="slide-tag">Knowledge & Research Commons</span>
+              <div class="slide-title">The Central Library by Brigade Foundation</div>
+              <div class="slide-thought">“A sanctuary of boundless learning — empowering curious minds with modern research commons and smart digital archives.”</div>
+            </div>
+          </div>
+
+          <!-- Slide 4: State-of-the-Art Innovation Atrium & Library (Dusk View) -->
+          <div class="slide">
+            <img src="./images/rvu-innovation-atrium.jpg" 
+                 alt="State-of-the-Art Innovation Atrium and Library at Dusk" 
+                 onerror="this.onerror=null;this.src='https://www.mgsarchitecture.in/images/Architects/4877-ACE-RV.webp';" />
+            <div class="slide-caption">
+              <span class="slide-tag">Creativity & Research Atrium</span>
+              <div class="slide-title">State-of-the-Art Innovation Atrium & Design Pavilion</div>
+              <div class="slide-thought">“Illuminating ideas through light and form — an architectural landmark where creativity sparks discovery.”</div>
+            </div>
+          </div>
+
+          <!-- Slide 5: RV University Master Campus Plan & Stadium -->
+          <div class="slide">
+            <img src="./images/rvu-campus-masterplan.png" 
+                 alt="RV University Master Campus Plan and Sports Arena" 
+                 onerror="this.onerror=null;this.src='https://www.vidyavision.com/CollegeUploads/Photos/2024-15-11-10-34-00_rv-university-infrastructure.jpg';" />
+            <div class="slide-caption">
+              <span class="slide-tag">Campus Ecosystem & Master Plan</span>
+              <div class="slide-title">World-Class Integrated Campus & Athletic Arena</div>
+              <div class="slide-thought">“A sustainable living ecosystem — uniting engineering, management, sports complexes, and vibrant residential life.”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+      <button class="carousel-btn next-btn" id="nextBtn">&#10095;</button>
+    </div>
+
+
+
+
+<!-- Slide Indicators / Dots -->
+    <div class="carousel-dots" id="carouselDots">
+      <span class="dot active-dot" data-index="0"></span>
+      <span class="dot" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
+      <span class="dot" data-index="3"></span>
+      <span class="dot" data-index="4"></span>
+    </div>
+  </section>
+
+
+
+
+  <!-- Interactive Role Cards (Student, Faculty, Admin) -->
+  <section id="roles" class="section-container bg-light">
+    <h2 class="section-title">Choose Your Portal View</h2>
+    <div class="roles-grid">
+
+
+
+
+      <!-- Student Card -->
+      <article class="role-card student-border">
+        <div class="role-icon">👨‍🎓</div>
+        <h3>Student Portal</h3>
+        <ul class="feature-bullets">
+          <li>• View Notices & Events[cite: 1]</li>
+          <li>• Submit Assignments[cite: 1]</li>
+          <li>• Track Attendance[cite: 1]</li>
+          <li>• Update Profile[cite: 1]</li>
+        </ul>
+        <button class="btn-portal student-bg" onclick="window.location.hash='#login'">Access Student View</button>
+      </article>
+
+
+
+
+      <!-- Faculty Card -->
+      <article class="role-card faculty-border">
+        <div class="role-icon">👨‍🏫</div>
+        <h3>Faculty Portal</h3>
+        <ul class="feature-bullets">
+          <li>• Post Notices & Events[cite: 1]</li>
+          <li>• Create Assignments[cite: 1]</li>
+          <li>• Mark Attendance[cite: 1]</li>
+          <li>• View Submissions[cite: 1]</li>
+        </ul>
+        <button class="btn-portal faculty-bg" onclick="window.location.hash='#login'">Access Faculty View</button>
+      </article>
+
+
+
+
+      <!-- Admin Card -->
+      <article class="role-card admin-border">
+        <div class="role-icon">🛡️</div>
+        <h3>Admin Portal</h3>
+        <ul class="feature-bullets">
+          <li>• Manage Users[cite: 1]</li>
+          <li>• Manage Notices & Events[cite: 1]</li>
+          <li>• View System Reports[cite: 1]</li>
+          <li>• System Settings[cite: 1]</li>
+        </ul>
+        <button class="btn-portal admin-bg" onclick="window.location.hash='#login'">Access Admin View</button>
+      </article>
+
+
+
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       EXPERIMENT 3: Client-Side Scripting with JavaScript
+       DOM Manipulation, Events, and Dynamic Content
+       ========================================================= -->
+  <section id="exp3-section" class="exp3-container">
+    <h2 class="section-title" id="exp3-heading">Campus Notice & Activity Board</h2>
+    <p class="section-subtitle">Real-time announcements, academic reminders, and campus updates</p>
+
+    <!-- Experiment 3 Card Box -->
+    <div class="exp3-card" id="exp3-card">
+      <!-- Controls Toolbar -->
+      <div class="exp3-toolbar">
+        <div class="exp3-input-wrapper">
+          <input 
+            type="text" 
+            id="exp3-input" 
+            class="exp3-input" 
+            placeholder="Type a new notice or reminder (e.g. CS3301 Lab Record submission)..." 
+            autocomplete="off" 
+          />
+          <span class="exp3-keyboard-hint">Press <strong>Enter ↵</strong> to add notice | <strong>Esc</strong> to clear input</span>
+        </div>
+
+        <div class="exp3-btn-group">
+          <button type="button" id="exp3-btn-add" class="exp3-btn exp3-btn-primary">
+            <span>➕</span> Add Notice
+          </button>
+          <button type="button" id="exp3-btn-theme" class="exp3-btn exp3-btn-secondary">
+            <span>🎨</span> Toggle Style
+          </button>
+          <button type="button" id="exp3-btn-clear" class="exp3-btn exp3-btn-danger">
+            <span>🗑️</span> Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Input Preview -->
+      <div class="exp3-preview-box" id="exp3-preview-box">
+        <div class="exp3-preview-header">
+          <span class="exp3-preview-label">⚡ Live Notice Preview:</span>
+          <span id="exp3-char-count" class="exp3-char-count">0 characters</span>
+        </div>
+        <p id="exp3-live-text" class="exp3-live-text">Start typing above to see live preview...</p>
+      </div>
+
+      <!-- Dynamic List Header & Status Counter -->
+      <div class="exp3-list-header">
+        <div class="exp3-counter-group">
+          <h3 class="exp3-list-title">Active Campus Notices</h3>
+          <span id="exp3-counter" class="exp3-counter-pill">Total: 3</span>
+        </div>
+        <span id="exp3-status-msg" class="exp3-status-msg">Click notice text to toggle done | Click ✕ to remove</span>
+      </div>
+
+      <!-- Dynamic Notice List (DOM createElement, appendChild, remove) -->
+      <ul id="exp3-list" class="exp3-list">
+        <!-- Initial dynamic items populated via JavaScript -->
+      </ul>
+
+      <!-- Empty State Indicator -->
+      <div id="exp3-empty-state" class="exp3-empty-state" style="display: none;">
+        <span class="exp3-empty-icon">📭</span>
+        <p>No active notices on the board. Type a notice above and click "Add Notice"!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- React Authentication Section Mount Point -->
+  <section id="auth-section">
+    <div id="auth-root">
+      <div id="fallback-card" style="max-width: 420px; margin: 24px auto; padding: 26px; border-radius: 10px; box-shadow: 0 6px 20px rgba(10,34,64,0.12); background-color: #ffffff; text-align: center; font-family: 'Segoe UI', Arial, sans-serif;">
+        <div style="background-color: #0A2240; padding: 14px; border-radius: 8px; margin-bottom: 16px;">
+          <span style="font-size: 10px; background-color: rgba(242,169,0,0.2); color: #F2A900; padding: 2px 6px; border-radius: 4px; font-weight: bold;">OFFICIAL STUDENT PORTAL</span>
+          <h1 style="color: #F2A900; margin: 6px 0 0; font-size: 20px; font-weight: 800; letter-spacing: 1px;">RV UNIVERSITY</h1>
+          <p style="color: #cbd5e1; margin: 2px 0 0; font-size: 11px;">School of Computer Science & Engineering</p>
+        </div>
+
+        <h2 id="fb-title" style="color: #0A2240; font-size: 19px; margin: 0 0 4px;">Student Login</h2>
+        <p id="fb-desc" style="font-size: 12px; color: #64748b; margin: 0 0 16px;">Enter your college email & password to sign in</p>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+          <button type="button" id="fb-btn-login" style="flex: 1; padding: 10px; background-color: #0A2240; color: #F2A900; border: none; font-weight: bold; border-radius: 5px; cursor: pointer; font-size: 13px;">Login</button>
+          <button type="button" id="fb-btn-register" style="flex: 1; padding: 10px; background-color: #e2e8f0; color: #475569; border: none; font-weight: bold; border-radius: 5px; cursor: pointer; font-size: 13px;">Create Account</button>
+        </div>
+
+        <div id="fb-alert-box" style="display: none; padding: 9px 12px; margin-bottom: 12px; border-radius: 5px; font-size: 12px; text-align: left;"></div>
+
+        <form id="fb-form" style="display: flex; flex-direction: column; gap: 10px; text-align: left;">
+          <div id="fb-name-box" style="display: none; flex-direction: column; gap: 3px;">
+            <label style="font-size: 11px; font-weight: 700; color: #0A2240;">Student Full Name *</label>
+            <input type="text" id="fb-name-input" placeholder="e.g. Ruthick Kumar" style="padding: 10px 12px; border-radius: 5px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; width: 100%; box-sizing: border-box;" />
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <label style="font-size: 11px; font-weight: 700; color: #0A2240;">College Email ID *</label>
+            <input type="email" id="fb-email-input" placeholder="name@rvu.edu.in" required style="padding: 10px 12px; border-radius: 5px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; width: 100%; box-sizing: border-box;" />
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <label style="font-size: 11px; font-weight: 700; color: #0A2240;">Password *</label>
+            <input type="password" id="fb-pass-input" placeholder="Min 4 characters" required style="padding: 10px 12px; border-radius: 5px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; width: 100%; box-sizing: border-box;" />
+          </div>
+
+          <button type="submit" id="fb-submit" style="margin-top: 4px; padding: 12px; background-color: #F2A900; color: #0A2240; border: none; border-radius: 5px; font-weight: 800; font-size: 14px; cursor: pointer;">Sign In to Portal ➔</button>
+        </form>
+
+        <div style="margin-top: 14px; padding: 8px; background-color: #f8fafc; border-radius: 5px; border: 1px dashed #cbd5e1; font-size: 11px; color: #475569; text-align: center;">
+          <strong>Demo Login:</strong> <code>student@rvu.edu.in</code> | <code>password123</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inline Script Guarantee (Handles smooth scroll, tab switches, and carousel even if Vite is not running) -->
+  <script>
+    (function() {
+      // 1. Smooth scroll & Tab switching for #login and #register
+      function activateTab(mode) {
+        var isLog = mode !== 'register';
+        var nameBox = document.getElementById('fb-name-box');
+        var nameInput = document.getElementById('fb-name-input');
+        var title = document.getElementById('fb-title');
+        var desc = document.getElementById('fb-desc');
+        var btnLogin = document.getElementById('fb-btn-login');
+        var btnReg = document.getElementById('fb-btn-register');
+        var submitBtn = document.getElementById('fb-submit');
+        if (!btnLogin) return;
+
+        if (isLog) {
+          nameBox.style.display = 'none';
+          nameInput.removeAttribute('required');
+          title.textContent = 'Student Login';
+          desc.textContent = 'Enter your college email & password to sign in';
+          btnLogin.style.backgroundColor = '#0A2240';
+          btnLogin.style.color = '#F2A900';
+          btnReg.style.backgroundColor = '#e2e8f0';
+          btnReg.style.color = '#475569';
+          submitBtn.textContent = 'Sign In to Portal ➔';
+        } else {
+          nameBox.style.display = 'flex';
+          nameInput.setAttribute('required', 'true');
+          title.textContent = 'Create Student Account';
+          desc.textContent = 'Fill in your name, college email, and password to register';
+          btnReg.style.backgroundColor = '#0A2240';
+          btnReg.style.color = '#F2A900';
+          btnLogin.style.backgroundColor = '#e2e8f0';
+          btnLogin.style.color = '#475569';
+          submitBtn.textContent = 'Create Student Account ➔';
+        }
+      }
+
+      function scrollToAuth(mode) {
+        activateTab(mode);
+        var authSec = document.getElementById('auth-section');
+        if (authSec) authSec.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Handle in-page navigation clicks
+      document.addEventListener('click', function(e) {
+        var aExp3 = e.target.closest('a[href="#exp3-section"]');
+        if (aExp3) {
+          e.preventDefault();
+          var target = document.getElementById('exp3-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        var a = e.target.closest('a[href="#login"], a[href="#register"]');
+        if (a) {
+          e.preventDefault();
+          var mode = a.getAttribute('href') === '#login' ? 'login' : 'register';
+          window.location.hash = a.getAttribute('href');
+          scrollToAuth(mode);
+        }
+      });
+
+      window.addEventListener('hashchange', function() {
+        if (window.location.hash === '#login') scrollToAuth('login');
+        if (window.location.hash === '#register') scrollToAuth('register');
+      });
+
+      // Tab button clicks on fallback card
+      var btnLogin = document.getElementById('fb-btn-login');
+      var btnReg = document.getElementById('fb-btn-register');
+      if (btnLogin) btnLogin.addEventListener('click', function() { activateTab('login'); });
+      if (btnReg) btnReg.addEventListener('click', function() { activateTab('register'); });
+
+      // Fallback form submit
+      var form = document.getElementById('fb-form');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var isReg = document.getElementById('fb-name-box').style.display !== 'none';
+          var alertBox = document.getElementById('fb-alert-box');
+          var email = document.getElementById('fb-email-input').value.trim();
+          var pass = document.getElementById('fb-pass-input').value;
+          var name = isReg ? document.getElementById('fb-name-input').value.trim() : '';
+
+          if (isReg) {
+            var accounts = JSON.parse(localStorage.getItem('rvu_student_accounts') || '[]');
+            var rollNo = 'RVU26BTECH' + Math.floor(100 + Math.random() * 900);
+            accounts.push({ name: name, email: email, password: pass, rollNo: rollNo, dept: 'School of Computer Science & Engineering', attendance: '92%', cgpa: '8.8' });
+            localStorage.setItem('rvu_student_accounts', JSON.stringify(accounts));
+            alertBox.style.display = 'block';
+            alertBox.style.backgroundColor = '#dcfce7';
+            alertBox.style.color = '#166534';
+            alertBox.style.border = '1px solid #86efac';
+            alertBox.innerHTML = '🎉 Account Created for <strong>' + name + '</strong>! (Roll No: ' + rollNo + '). You can now sign in.';
+            setTimeout(function() { activateTab('login'); }, 1800);
+          } else {
+            alertBox.style.display = 'block';
+            alertBox.style.backgroundColor = '#dcfce7';
+            alertBox.style.color = '#166534';
+            alertBox.style.border = '1px solid #86efac';
+            alertBox.innerHTML = '✅ Welcome, ' + email + '! Login successful.';
+          }
+        });
+      }
+
+      // Fallback Carousel Controller (active even when opened directly as file)
+      var track = document.getElementById('carouselTrack');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var dots = Array.prototype.slice.call(document.querySelectorAll('#carouselDots .dot'));
+      if (!window.__carouselInitialized && track && prevBtn && nextBtn) {
+        window.__carouselInitialized = true;
+        var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+        var curIdx = 0;
+        var autoTimer = null;
+
+        function goToSlide(i) {
+          curIdx = (i + slides.length) % slides.length;
+          track.style.transform = 'translateX(-' + (curIdx * 100) + '%)';
+          slides.forEach(function(s, idx) { s.classList.toggle('active-slide', idx === curIdx); });
+          dots.forEach(function(d, idx) { d.classList.toggle('active-dot', idx === curIdx); });
+        }
+
+        function restartTimer() {
+          if (autoTimer) clearInterval(autoTimer);
+          autoTimer = setInterval(function() { goToSlide(curIdx + 1); }, 4500);
+        }
+
+        nextBtn.addEventListener('click', function() { goToSlide(curIdx + 1); restartTimer(); });
+        prevBtn.addEventListener('click', function() { goToSlide(curIdx - 1); restartTimer(); });
+        dots.forEach(function(dot, idx) {
+          dot.addEventListener('click', function() { goToSlide(idx); restartTimer(); });
+        });
+        restartTimer();
+      }
+
+      // Check initial hash on load
+      if (window.location.hash === '#register') activateTab('register');
+    })();
+  </script>
+
+  <!-- Experiment 3: Client-Side DOM Scripting & Events -->
+  <script src="./src/experiment3.js"></script>
+
+  <!-- Vite React Entry Point -->
+  <script type="module" src="./src/main.jsx"></script>
+</body>
 </html>

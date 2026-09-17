@@ -1,0 +1,5 @@
+/* Base styles for React-mounted components */
+#auth-root {
+  width: 100%;
+  box-sizing: border-box;
+}

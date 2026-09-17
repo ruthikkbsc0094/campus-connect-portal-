@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 3 - Client-Side Scripting with JavaScript</title>
+  <style>
+    /* =========================================================
+       EXPERIMENT 3 LAB STYLES
+       Course: CS3301 Full Stack Development
+       ========================================================= */
+    :root {
+      --primary: #0A2240;
+      --accent: #F2A900;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+
+    /* Dynamic Style Toggle (Accent / Dark Mode) */
+    .container.accent-mode {
+      background: #0A2240;
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 15px 35px rgba(10, 34, 64, 0.35);
+    }
+
+    .container.accent-mode h2,
+    .container.accent-mode h3 {
+      color: var(--accent);
+    }
+
+    .container.accent-mode .preview-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-left-color: var(--accent);
+      color: #fef08a;
+    }
+
+    .container.accent-mode .item {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .container.accent-mode input {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(242, 169, 0, 0.4);
+      color: #ffffff;
+    }
+
+    .lab-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    .container.accent-mode .subtitle {
+      color: #cbd5e1;
+    }
+
+    /* Controls: Input & Buttons */
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .btn-add:hover {
+      background: #df9b00;
+      transform: translateY(-1px);
+    }
+
+    .btn-style {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-style:hover {
+      background: #16365f;
+      transform: translateY(-1px);
+    }
+
+    .btn-clear {
+      background: #f1f5f9;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+
+    .btn-clear:hover {
+      background: #fee2e2;
+    }
+
+    /* Real-Time Live Preview (Input Event) */
+    .preview-box {
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 24px;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .live-display {
+      font-size: 14px;
+      font-style: italic;
+      color: #334155;
+      word-break: break-word;
+    }
+
+    /* List Area */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .counter {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .item:hover {
+      transform: translateX(4px);
+    }
+
+    .item-text {
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    /* Toggled Completed Class */
+    .item.completed .item-text {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .item-del-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .item-del-btn:hover {
+      background: #fecaca;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      color: #16a34a;
+      font-weight: 600;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px;
+      color: #94a3b8;
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .nav-back {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-back:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container" id="main-container">
+    <span class="lab-tag">CS3301 Experiment 3</span>
+    <h2>Client-Side Scripting with JavaScript</h2>
+    <p class="subtitle">DOM Manipulation, Events, and Dynamic Content</p>
+
+    <div class="status-msg" id="status-message">Ready. Add a notice or type to see live preview.</div>
+
+    <!-- Controls Toolbar -->
+    <section class="control-panel">
+      <div class="input-group">
+        <input type="text" id="text-input" placeholder="Type a notice or task here..." autocomplete="off" />
+        <span class="hint">Keyboard Events: Press <strong>Enter ↵</strong> to add, <strong>Esc</strong> to clear</span>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn-add" id="btn-add">➕ Add Item</button>
+        <button type="button" class="btn-style" id="btn-toggle-style">🎨 Toggle Style</button>
+        <button type="button" class="btn-clear" id="btn-clear">🗑️ Clear All</button>
+      </div>
+    </section>
+
+    <!-- Real-Time Input Reflection (input event) -->
+    <section class="preview-box">
+      <div class="preview-header">
+        <span>Real-Time Input Preview (Event: 'input')</span>
+        <span id="char-count">0 characters</span>
+      </div>
+      <p class="live-display" id="live-display">Start typing to see input reflected in real time...</p>
+    </section>
+
+    <!-- Dynamic List -->
+    <section>
+      <div class="list-header">
+        <h3>Dynamic Item List (<span id="item-counter">0</span> items)</h3>
+        <span class="hint">Click text to toggle complete | Click ✕ to remove</span>
+      </div>
+
+      <ul id="dynamic-list">
+        <!-- Elements created and appended dynamically via JavaScript -->
+      </ul>
+
+      <div id="empty-state" class="empty-msg">List is currently empty. Add your first item above!</div>
+    </section>
+
+    <a href="./index.html" class="nav-back">← Back to Campus Connect Portal Home</a>
+  </main>
+
+  <!-- External JavaScript File -->
+  <script>
+    // Embedded copy for standalone manual verification
+    document.addEventListener('DOMContentLoaded', function() {
+      // 1. DOM Element Selection
+      const container = document.getElementById('main-container');
+      const input = document.getElementById('text-input');
+      const btnAdd = document.getElementById('btn-add');
+      const btnToggle = document.getElementById('btn-toggle-style');
+      const btnClear = document.getElementById('btn-clear');
+      const liveDisplay = document.getElementById('live-display');
+      const charCount = document.getElementById('char-count');
+      const dynamicList = document.getElementById('dynamic-list');
+      const itemCounter = document.getElementById('item-counter');
+      const statusMessage = document.getElementById('status-message');
+      const emptyState = document.getElementById('empty-state');
+
+      // Update counter and empty state
+      function updateListState() {
+        const count = dynamicList.children.length;
+        itemCounter.textContent = count;
+        emptyState.style.display = count === 0 ? 'block' : 'none';
+      }
+
+      function showStatus(text, color = '#16a34a') {
+        statusMessage.textContent = text;
+        statusMessage.style.color = color;
+        setTimeout(() => { statusMessage.textContent = ''; }, 3000);
+      }
+
+      // Create and append list item (DOM createElement & appendChild)
+      function addItem(text) {
+        if (!text || text.trim() === '') {
+          showStatus('Please enter text before adding!', '#dc2626');
+          return;
+        }
+
+        const li = document.createElement('li');
+        li.className = 'item';
+
+        const span = document.createElement('span');
+        span.className = 'item-text';
+        span.textContent = text.trim();
+        span.title = 'Click to toggle done';
+
+        // Toggle completed class (Style Toggle via click)
+        span.addEventListener('click', function() {
+          li.classList.toggle('completed');
+          showStatus(li.classList.contains('completed') ? 'Item marked complete!' : 'Item reopened.');
+        });
+
+        // Remove element (DOM item.remove() via click)
+        const delBtn = document.createElement('button');
+        delBtn.className = 'item-del-btn';
+        delBtn.textContent = '✕';
+        delBtn.title = 'Delete item';
+        delBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          li.remove();
+          updateListState();
+          showStatus('Item removed.');
+        });
+
+        li.appendChild(span);
+        li.appendChild(delBtn);
+        dynamicList.appendChild(li);
+
+        // Reset input and preview
+        input.value = '';
+        liveDisplay.textContent = 'Start typing to see input reflected in real time...';
+        charCount.textContent = '0 characters';
+        updateListState();
+        showStatus('New item added successfully!');
+        input.focus();
+      }
+
+      // EVENT 1: Click Event (Add Button)
+      btnAdd.addEventListener('click', function(e) {
+        e.preventDefault();
+        addItem(input.value);
+      });
+
+      // EVENT 2: Input Event (Real-time typing display)
+      input.addEventListener('input', function(e) {
+        const val = e.target.value;
+        liveDisplay.textContent = val.length > 0 ? `“${val}”` : 'Start typing to see input reflected in real time...';
+        charCount.textContent = `${val.length} character${val.length === 1 ? '' : 's'}`;
+      });
+
+      // EVENT 3: Keyboard Event (keydown - Enter to add, Escape to clear)
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addItem(input.value);
+        } else if (e.key === 'Escape') {
+          input.value = '';
+          liveDisplay.textContent = 'Start typing to see input reflected in real time...';
+          charCount.textContent = '0 characters';
+          showStatus('Input cleared.');
+        }
+      });
+
+      // EVENT 4: Click Event (Toggle Style)
+      btnToggle.addEventListener('click', function() {
+        container.classList.toggle('accent-mode');
+        const isAccent = container.classList.contains('accent-mode');
+        btnToggle.textContent = isAccent ? '☀️ Classic Style' : '🎨 Toggle Style';
+        showStatus(isAccent ? 'Style toggled: Accent Mode' : 'Style toggled: Classic Mode');
+      });
+
+      // EVENT 5: Click Event (Clear All)
+      btnClear.addEventListener('click', function() {
+        if (dynamicList.children.length === 0) return;
+        dynamicList.innerHTML = '';
+        updateListState();
+        showStatus('All items cleared.');
+      });
+
+      // Initial sample items
+      addItem('Review Document Object Model (DOM) Tree Structure');
+      addItem('Implement Event Listeners (click, input, keydown)');
+      addItem('Verify zero full-page reloads using client-side JavaScript');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RV University | Student Portal Sign In & Registration</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body style="margin: 0; background-color: #f1f5f9; font-family: 'Segoe UI', Arial, sans-serif;">
+  <div id="auth-page-root">
+    <!-- Standalone Portal Header -->
+    <header style="display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background-color: #0A2240; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="background-color: #F2A900; color: #0A2240; font-weight: 900; font-size: 18px; width: 40px; height: 40px; border-radius: 6px; display: flex; align-items: center; justify-content: center;">RV</div>
+        <div>
+          <div style="color: #F2A900; font-weight: 800; font-size: 18px; letter-spacing: 1px;">RV UNIVERSITY</div>
+          <div style="color: #cbd5e1; font-size: 12px;">School of Computer Science & Engineering</div>
+        </div>
+      </div>
+      <a href="index.html" style="padding: 8px 16px; border-radius: 6px; border: 1.5px solid #F2A900; color: #F2A900; text-decoration: none; font-weight: 700; font-size: 13px;">← Back to Campus Portal</a>
+    </header>
+
+    <!-- Standalone Portal Content -->
+    <div style="min-height: calc(100vh - 72px); display: flex; align-items: center; justify-content: center; padding: 30px 20px; background: linear-gradient(135deg, #0A2240 0%, #16365f 50%, #f1f5f9 100%);">
+      <div style="width: 100%; maxWidth: 440px; background-color: #ffffff; border-radius: 12px; box-shadow: 0 12px 35px rgba(10,34,64,0.25); padding: 32px; box-sizing: border-box; text-align: center;">
+        <div style="background-color: #0A2240; padding: 14px; border-radius: 8px; margin-bottom: 18px;">
+          <span style="font-size: 10px; background-color: rgba(242,169,0,0.2); color: #F2A900; padding: 2px 8px; border-radius: 4px; font-weight: bold;">OFFICIAL STUDENT PORTAL</span>
+          <h1 style="color: #F2A900; margin: 4px 0 0; font-size: 20px; font-weight: 800;">RV UNIVERSITY</h1>
+          <p style="color: #cbd5e1; margin: 2px 0 0; font-size: 11px;">Bengaluru, Karnataka</p>
+        </div>
+
+        <h2 id="lp-title" style="color: #0A2240; font-size: 19px; margin: 0 0 4px;">Student Sign In</h2>
+        <p id="lp-desc" style="font-size: 12px; color: #64748b; margin: 0 0 16px;">Enter your college email & password to access your dashboard</p>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+          <button type="button" id="lp-btn-login" style="flex: 1; padding: 10px; background-color: #0A2240; color: #F2A900; border: none; font-weight: bold; border-radius: 5px; cursor: pointer; font-size: 13px;">Sign In</button>
+          <button type="button" id="lp-btn-reg" style="flex: 1; padding: 10px; background-color: #e2e8f0; color: #475569; border: none; font-weight: bold; border-radius: 5px; cursor: pointer; font-size: 13px;">Create Account</button>
+        </div>
+
+        <div id="lp-alert" style="display: none; padding: 9px 12px; margin-bottom: 14px; border-radius: 5px; font-size: 12px; text-align: left;"></div>
+
+        <form id="lp-form" style="display: flex; flex-direction: column; gap: 12px; text-align: left;">
+          <div id="lp-name-group" style="display: none; flex-direction: column; gap: 4px;">
+            <label style="font-size: 12px; font-weight: 700; color: #0A2240;">Student Full Name *</label>
+            <input type="text" id="lp-name" placeholder="e.g. Ruthick Kumar" style="padding: 10px 12px; border-radius: 5px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; width: 100%; box-sizing: border-box;" />
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label style="font-size: 12px; font-weight: 700; color: #0A2240;">College Email ID *</label>
+            <input type="email" id="lp-email" placeholder="name@rvu.edu.in" required style="padding: 10px 12px; border-radius: 5px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; width: 100%; box-sizing: border-box;" />
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <label style="font-size: 12px; font-weight: 700; color: #0A2240;">Password *</label>
+            <input type="password" id="lp-pass" placeholder="Min 4 characters" required style="padding: 10px 12px; border-radius: 5px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; width: 100%; box-sizing: border-box;" />
+          </div>
+
+          <button type="submit" id="lp-submit" style="margin-top: 6px; padding: 12px; background-color: #F2A900; color: #0A2240; border: none; border-radius: 5px; font-weight: 800; font-size: 14px; cursor: pointer;">Sign In to Student Portal ➔</button>
+        </form>
+
+        <div style="margin-top: 18px; padding: 10px; background-color: #f8fafc; border-radius: 6px; border: 1px dashed #cbd5e1; font-size: 11px; color: #475569; text-align: center;">
+          <strong>Quick Demo Student:</strong> <code>student@rvu.edu.in</code> | <code>password123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      function setTab(isLog) {
+        var nameGroup = document.getElementById('lp-name-group');
+        var nameInput = document.getElementById('lp-name');
+        var title = document.getElementById('lp-title');
+        var desc = document.getElementById('lp-desc');
+        var btnL = document.getElementById('lp-btn-login');
+        var btnR = document.getElementById('lp-btn-reg');
+        var submitBtn = document.getElementById('lp-submit');
+        if (!btnL) return;
+
+        if (isLog) {
+          nameGroup.style.display = 'none';
+          nameInput.removeAttribute('required');
+          title.textContent = 'Student Sign In';
+          desc.textContent = 'Enter your college email & password to access your dashboard';
+          btnL.style.backgroundColor = '#0A2240';
+          btnL.style.color = '#F2A900';
+          btnR.style.backgroundColor = '#e2e8f0';
+          btnR.style.color = '#475569';
+          submitBtn.textContent = 'Sign In to Student Portal ➔';
+        } else {
+          nameGroup.style.display = 'flex';
+          nameInput.setAttribute('required', 'true');
+          title.textContent = 'Create Student Account';
+          desc.textContent = 'Fill in your name, college email, and password to register';
+          btnR.style.backgroundColor = '#0A2240';
+          btnR.style.color = '#F2A900';
+          btnL.style.backgroundColor = '#e2e8f0';
+          btnL.style.color = '#475569';
+          submitBtn.textContent = 'Create Student Account ➔';
+        }
+      }
+
+      var bL = document.getElementById('lp-btn-login');
+      var bR = document.getElementById('lp-btn-reg');
+      if (bL) bL.addEventListener('click', function() { setTab(true); });
+      if (bR) bR.addEventListener('click', function() { setTab(false); });
+
+      if (window.location.hash === '#register') setTab(false);
+
+      var form = document.getElementById('lp-form');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var isReg = document.getElementById('lp-name-group').style.display !== 'none';
+          var alertBox = document.getElementById('lp-alert');
+          var email = document.getElementById('lp-email').value.trim();
+          var pass = document.getElementById('lp-pass').value;
+          var name = isReg ? document.getElementById('lp-name').value.trim() : '';
+
+          if (isReg) {
+            var accounts = JSON.parse(localStorage.getItem('rvu_student_accounts') || '[]');
+            var rollNo = 'RVU26BTECH' + Math.floor(100 + Math.random() * 900);
+            accounts.push({ name: name, email: email, password: pass, rollNo: rollNo, dept: 'School of Computer Science & Engineering', attendance: '92%', cgpa: '8.8' });
+            localStorage.setItem('rvu_student_accounts', JSON.stringify(accounts));
+            alertBox.style.display = 'block';
+            alertBox.style.backgroundColor = '#dcfce7';
+            alertBox.style.color = '#166534';
+            alertBox.style.border = '1px solid #86efac';
+            alertBox.innerHTML = '🎉 Account Created for <strong>' + name + '</strong>! (Roll: ' + rollNo + '). You can now sign in.';
+            setTimeout(function() { setTab(true); }, 1500);
+          } else {
+            alertBox.style.display = 'block';
+            alertBox.style.backgroundColor = '#dcfce7';
+            alertBox.style.color = '#166534';
+            alertBox.style.border = '1px solid #86efac';
+            alertBox.innerHTML = '✅ Welcome, ' + email + '! Login successful. Redirecting to home...';
+            setTimeout(function() { window.location.href = 'index.html#auth-section'; }, 1000);
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script type="module" src="./src/login.jsx"></script>
+</body>
+</html>
